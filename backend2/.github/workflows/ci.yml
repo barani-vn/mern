@@ -22,10 +22,28 @@ jobs:
     steps:
       #1. Download the code from the repository
       - name: Checkout code
-        uses: actions/checkout@v3
+        user: actions/checkout@v3
 
       #2. Install Node.js
       - name: Setup Node.js
-        uses: actions/setup-node@v3
+        user: actions/setup-node@v3
         with:
-          node-version: 18
+          node-version: 24
+          cache: 'npm'
+
+      #3. Install dependencies
+      - name: Install dependencies
+        run: npm install
+
+      #4. Create .env file
+      - name: Create test environment 
+        run: touch .env.test
+
+      #5. Execute Jest tests
+      - name: Run Jest tests
+        run: npm test
+        env:
+          MONGO_URI: ${{ secrets.MONGO_URI }}
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
+
+
