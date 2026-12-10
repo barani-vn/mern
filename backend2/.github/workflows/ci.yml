@@ -1,0 +1,31 @@
+name: PulseWorks AI CI
+
+on:
+  push:
+    branches: 
+      -main
+      -develop
+
+  pull_request:
+    branches:
+      -main
+      -develop
+
+  permissions:
+    contents: read
+
+jobs:
+  backend-tests:
+    name: Backend Jest Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      #1. Download the code from the repository
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      #2. Install Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
